@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김윤솔 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 밝고 성실한 신입 크리에이터 — 담백하게, 결과물로 말하기
+   IDEA: 홍보팀 책상 위 '콘텐츠 시안 묶음' — 바로 쓸 수 있는 카드뉴스가 첫 화면
+   PICTURE: 넘겨보는 카드뉴스 5장 (직접 만든 샘플)
+   COLOUR and TYPE: 건국 그린 + 흰 바탕 + 마스코트 노랑 포인트 / Gothic A1 + Noto Sans KR
+   LAYOUT: 짧은 소개 → 카드뉴스 → 숏폼 콘티 → 만든 것들 → 도구 → 푸터 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1a14);--ink:light-dark(#13201a,#e9f2ec);--sub:light-dark(#4b5b53,#a9bcb1);
+--g:light-dark(#05603a,#2f9e6a);--gd:#05482c;--y:#f4b41a;--line:light-dark(#dfe7e2,#22352b);--card:light-dark(#f4f8f5,#13251c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--g)}
+pre,.scroll{overflow-x:auto}
+html{scroll-padding-top:72px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);background:var(--gd);color:#fff}
+nav.top b{font-family:"Gothic A1";font-weight:800}
+nav.top .scroll{display:flex;gap:16px;font-size:14px}
+nav.top a{color:#e7f3ec;text-decoration:none;flex:none}
+nav.top a:hover{color:var(--y)}
+@media(min-width:900px){nav.top{position:sticky;top:0;z-index:5}}
+.hero{background:var(--gd);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero .wrap{display:grid;gap:24px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:900}
+.hero p.lead{font-size:17px;color:#d6eadf;max-width:62ch;margin:14px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:4px 12px;font-size:14px}
+.deckhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px}
+.deckhead h2{font-size:22px;color:#fff}
+.deckhead small{color:#b9d6c6;font-size:14px}
+.ctl{display:flex;gap:8px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.ctl button:hover,.ctl button:focus-visible{background:var(--y);color:#13201a;outline:none}
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.cn{flex:0 0 min(78vw,330px);aspect-ratio:1/1;scroll-snap-align:start;border-radius:18px;padding:26px;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.cn .no{font:700 13px "Gothic A1";opacity:.7}
+.cn h3{font-size:clamp(22px,6vw,27px);font-weight:900;margin-top:auto}
+.cn p{margin:10px 0 0;font-size:15px;line-height:1.55}
+.cn .ex{margin-top:12px;background:rgba(0,0,0,.08);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5}
+.cn.c0{background:var(--y);color:#13201a}
+.cn.c0 h3{font-size:clamp(25px,7vw,31px);margin-top:18px}
+.cn.c1,.cn.c3{background:#fff;color:#13201a}
+.cn.c2{background:#dff1e7;color:#0c3a24}
+.cn.c4{background:#0c7a4b;color:#fff}
+.cn.c4 .ex{background:rgba(255,255,255,.14)}
+.cn .bubble{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.35)}
+.cn.c0 .bubble{background:#fff3c4}
+.cn .tag{position:absolute;left:26px;bottom:20px;font-size:12px;opacity:.7}
+.cn.c0 .face{position:absolute;right:22px;bottom:22px;width:84px;height:84px}
+.note{font-size:13px;color:#b9d6c6;margin:2px 0 0}
+section h2.t{font-size:clamp(26px,3.4vw,34px);font-weight:800}
+section p.d{color:var(--sub);max-width:66ch;margin:10px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+th{font-family:"Gothic A1";font-weight:800;color:var(--g);font-size:14px}
+td.time{white-space:nowrap;font-weight:700;font-family:"Gothic A1"}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.pj h3{font-size:19px;font-weight:800}
+.pj .k{font-size:13px;color:var(--g);font-weight:700}
+.pj p{margin:0;font-size:15px;color:var(--sub)}
+.pj ul{margin:0;padding-left:18px;font-size:15px}
+.pj .src{font-size:13px;color:var(--sub);border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--y);color:#13201a;margin-left:6px;vertical-align:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{border:1.5px solid var(--g);color:var(--g);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px}
+.me{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.me div{border-left:3px solid var(--y);padding:4px 0 4px 14px}
+.me b{font-family:"Gothic A1";font-size:17px;display:block;margin-bottom:4px}
+.me p{margin:0;color:var(--sub);font-size:15px}
+footer{background:var(--gd);color:#cfe5d8;font-size:14px}
+footer b{color:#fff}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;color:var(--g);font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}.cn{transition:transform .25s}.cn:hover{transform:translateY(-4px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><b>김윤솔 · Portfolio</b>
+<div class="scroll"><a href="#sample">샘플 콘텐츠</a><a href="#shorts">숏폼 콘티</a><a href="#works">만든 것들</a><a href="#about">저는요</a></div></nav>
+
+<header class="hero band">
+<div class="wrap">
+<div>
+<h1>어려운 AI 수업을<br>학생 말로 옮기는 사람</h1>
+<p class="lead">건국대학교 글로컬캠퍼스 컴퓨터공학과 26학번 김윤솔입니다. 이번 학기 파이썬 게임을 개선하면서 고칠 점과 새 기능을 직접 기획하고, 생성형 AI는 구현을 돕는 도구로 활용했습니다. 그 과정에서 익힌 ‘AI에게 정확히 요구하는 법’을 콘텐츠로 풀어내고 싶습니다.</p>
+<div class="tags"><span>컴퓨터공학과 1학년</span><span>Python · pygame</span><span>서비스 기획</span><span>Claude 활용</span></div>
+</div>
+<div id="sample">
+<div class="deckhead"><div><h2>이번 지원을 위해 만든 카드뉴스 시안</h2><small>“AI 처음 쓰는 새내기를 위한 질문법” · 5장</small></div>
+<div class="ctl"><button id="prev" aria-label="이전 카드">‹</button><button id="next" aria-label="다음 카드">›</button></div></div>
+<div class="deck" id="deck" tabindex="0" aria-label="카드뉴스 넘겨보기">
+<article class="cn c0"><div class="bubble"></div><span class="no">AI 기본교육과정 × 새내기 꿀팁</span>
+<h3>AI한테 물어봤는데<br>답이 영 별로였다면?</h3>
+<p>질문 습관 3가지만 바꿔 보세요 →</p>
+<svg class="face" viewBox="0 0 84 84" aria-hidden="true"><rect x="6" y="14" width="72" height="56" rx="16" fill="#13201a"/><circle cx="30" cy="40" r="7" fill="#f4b41a"/><circle cx="54" cy="40" r="7" fill="#f4b41a"/><path d="M32 56q10 7 20 0" stroke="#f4b41a" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="38" y="2" width="8" height="12" rx="4" fill="#13201a"/></svg>
+</article>
+<article class="cn c1"><div class="bubble" style="background:#fff3c4"></div><span class="no">TIP 1</span>
+<h3>역할을 정해 주기</h3>
+<p>누구처럼 답해야 하는지 알려 주면 말투와 깊이가 달라져요.</p>
+<div class="ex">✕ 포인터 알려줘<br>○ 너는 C언어 수업 조교야. 포인터를 처음 배우는 1학년에게 설명해 줘.</div>
+</article>
+<article class="cn c2"><div class="bubble"></div><span class="no">TIP 2</span>
+<h3>내 상황을 같이 말하기</h3>
+<p>무엇을 하려는지, 어디서 막혔는지를 붙이면 엉뚱한 답이 줄어요.</p>
+<div class="ex">“pygame으로 블록깨기를 만드는데, 공이 화면 밖으로 나가도 게임이 안 끝나. 이 코드에서 원인을 찾아 줘.”</div>
+</article>
+<article class="cn c3"><div class="bubble" style="background:#dff1e7"></div><span class="no">TIP 3</span>
+<h3>원하는 모양을 정하기</h3>
+<p>길이, 형식, 예시 여부를 정해 주면 바로 쓸 수 있는 답이 와요.</p>
+<div class="ex">“3줄 요약 + 예시 코드 1개로 정리해 줘. 표로 비교해 줘.”</div>
+</article>
+<article class="cn c4"><div class="bubble" style="background:rgba(255,255,255,.12)"></div><span class="no">그리고 꼭!</span>
+<h3>마지막 확인은<br>내가 하기</h3>
+<p>AI도 틀릴 수 있어요. 코드는 직접 실행하고, 사실은 출처를 확인하세요.</p>
+<div class="ex">더 제대로 배우고 싶다면 → AI 기본교육과정에서 만나요</div>
+</article>
+</div>
+<p class="note">Claude로 문구를 다듬고 HTML·CSS로 직접 디자인한 샘플입니다. 인스타그램 1:1 비율 기준.</p>
+</div>
+</div>
+</header>
+
+<section class="band" id="shorts"><div class="wrap">
+<h2 class="t">숏폼 콘티 시안 · 15초</h2>
+<p class="d">카드뉴스와 같은 내용을 릴스·쇼츠용으로 바꾼 기획입니다. 하나의 주제를 카드뉴스, 숏폼, 노션 안내 페이지로 나눠 쓰는 방식을 생각했습니다.</p>
+<table class="stack">
+<thead><tr><th>구간</th><th>화면</th><th>자막 · 소리</th></tr></thead>
+<tbody>
+<tr><td class="time">0–3초</td><td>노트북 앞에서 AI 답변을 보고 고개를 갸웃하는 학생</td><td>“AI가 내 말을 못 알아듣는다고?”</td></tr>
+<tr><td class="time">3–8초</td><td>같은 질문을 역할·상황·형식을 붙여 다시 입력하는 화면 녹화</td><td>“역할, 상황, 형식. 이 세 개만 붙여 봐”</td></tr>
+<tr><td class="time">8–12초</td><td>답변 전후 비교 화면 분할</td><td>“같은 AI, 다른 답”</td></tr>
+<tr><td class="time">12–15초</td><td>교과목 로고와 안내 문구</td><td>“제대로 쓰는 법, AI 기본교육과정에서”</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="works" style="background:var(--card)"><div class="wrap">
+<h2 class="t">이번 학기에 만든 것들</h2>
+<p class="d">파이썬 수업과 교양 수업에서 진행한 작업입니다. 원본 코드가 있는 작업은 출처와 제가 맡은 부분을 함께 적었습니다.</p>
+<div class="grid">
+<article class="pj"><span class="k">Python · pygame · 생성형 AI 활용</span><h3>탁구 컨셉 블록깨기</h3>
+<p>평범한 블록깨기를 탁구처럼 바꿨습니다.</p>
+<ul><li>무지개 블록, 다시하기, 난이도별 크기 조절</li><li>랠리 가속, 공 잔상과 패들 타격 연출</li><li>블록을 깰 때마다 늘어나는 방해 공</li></ul>
+<p class="src">원본: Kenichiro Tanaka blocks.py · 개선 아이디어·요구사항 설계는 직접, 구현에 AI 활용</p></article>
+<article class="pj"><span class="k">Python · pygame · 생성형 AI 활용</span><h3>두더지 인베이더</h3>
+<p>슈팅 게임에 두더지 잡기를 섞었습니다.</p>
+<ul><li>구멍에서 튀어나오는 외계인과 함정 두더지</li><li>빔 범위가 넓어지는 피버타임</li><li>빔·공격 속도를 올린 속도전</li></ul>
+<p class="src">원본 invader.py 개선 · 기획 직접, 구현에 AI 활용</p></article>
+<article class="pj"><span class="k">Python · pygame · 생성형 AI 활용</span><h3>테마 지뢰찾기</h3>
+<p>사막·겨울 테마와 시간 압박을 넣었습니다.</p>
+<ul><li>사막은 물이, 겨울은 불이 줄어드는 시간 제한</li><li>깃발 없는 칸에 폭탄을 떨구는 새</li><li>지뢰 개수 설정, 최고 기록 저장</li></ul>
+<p class="src">원본 mine_sweeper.py 개선 · 기획 직접, 구현에 AI 활용</p></article>
+<article class="pj"><span class="k">Python · pygame</span><h3>케이크 테트리스 <span class="st">진행 중</span></h3>
+<p>케이크를 던지는 보스전과 크림 방해 효과, 2인 대전 모드를 기획하고 있습니다.</p>
+<p class="src">원본: Kenichiro Tanaka tetris.py</p></article>
+<article class="pj"><span class="k">서비스 기획 · 파이썬 수업</span><h3>모여출석</h3>
+<p>수업 시작마다 출석 앱이 느려지는 문제를 해결하는 서비스를 기획해 3~4쪽 기획서로 정리했습니다. 이후 AI로 프로토타입을 만드는 단계가 이어집니다.</p>
+<p class="src">개인 과제</p></article>
+<article class="pj"><span class="k">기술 소개 글쓰기</span><h3>졸업작품 QAutomate 소개</h3>
+<p>게임 QA 회귀 테스트 자동화 플랫폼을 처음 보는 사람도 이해하도록 A4 한 장으로 소개했습니다. 어려운 기술을 쉬운 말로 옮기는 연습이었습니다.</p>
+<p class="src">K-프로젝트 수업 과제</p></article>
+<article class="pj"><span class="k">데이터 분석 · Python</span><h3>서울 대기질 분석 <span class="st">진행 중</span></h3>
+<p>공공데이터포털 자료로 최근 3년 서울 대기질 악화 원인을 분석하고 시각화하고 있습니다.</p>
+<p class="src">빅데이터기초 텀미션</p></article>
+</div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap">
+<h2 class="t">저는요</h2>
+<p class="d">콘텐츠를 만들 때 가장 중요한 건 ‘무슨 말을 할지’라고 생각합니다.</p>
+<div class="me">
+<div><b>어려운 내용을 쉽게 풀어 씁니다</b><p>졸업작품 소개 과제에서 게임 QA 자동화 플랫폼처럼 낯선 기술을 처음 보는 사람도 이해하도록 A4 한 장으로 정리했습니다.</p></div>
+<div><b>맡은 시간을 지킵니다</b><p>같은 편의점에서 7개월 동안 일했고, 지금도 매주 야간 근무를 하고 있습니다.</p></div>
+<div><b>AI는 도구로 씁니다</b><p>무엇을 만들지, 어떤 기능을 넣을지는 제가 정하고 AI에게는 구체적인 요구사항으로 전달합니다. 그래서 어떻게 요구해야 원하는 결과가 나오는지 압니다.</p></div>
+</div>
+<h3 style="margin:34px 0 14px;font-size:19px">활용 가능한 도구</h3>
+<div class="tools"><span>Claude</span><span>ChatGPT</span><span>HTML · CSS</span><span>Python</span><span>Notion</span><span>홍보 문구 쓰기</span></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>이 페이지의 구성과 문구는 제가 정했고, HTML 코드 작성에는 Claude를 활용했습니다.</b> 기획은 사람이, 반복 작업은 AI가 맡는 방식이 AI 교육을 알리는 일에도 어울린다고 생각했습니다.</p>
+<p>2026학년도 2학기 AI 기본교육과정 홍보 서포터즈 1기 지원용 포트폴리오</p>
+</div></footer>
+
+<script>{
+const deck=document.getElementById('deck');
+const step=()=>{const c=deck.querySelector('.cn');return c?c.getBoundingClientRect().width+16:300};
+document.getElementById('prev').addEventListener('click',()=>deck.scrollBy({left:-step()}));
+document.getElementById('next').addEventListener('click',()=>deck.scrollBy({left:step()}));
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){deck.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){deck.scrollBy({left:-step()});e.preventDefault()}});
+}</script>
+</body>
+</html>
